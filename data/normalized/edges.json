@@ -1,0 +1,37 @@
+[
+  {
+    "type": "CAN_ASSUME",
+    "source": "arn:aws:iam::433038877288:user/Dummy123",
+    "target": "arn:aws:iam::433038877288:role/LabAssumableRole"
+  },
+  {
+    "type": "CAN_ASSUME",
+    "source": "arn:aws:iam::433038877288:role/LabAssumableRole",
+    "target": "arn:aws:iam::433038877288:role/LabChainedRole"
+  },
+  {
+    "type": "HAS_POLICY",
+    "source": "arn:aws:iam::433038877288:user/Dummy123",
+    "target": "arn:aws:iam::aws:policy/SecurityAudit"
+  },
+  {
+    "type": "HAS_POLICY",
+    "source": "arn:aws:iam::433038877288:role/aws-service-role/support.amazonaws.com/AWSServiceRoleForSupport",
+    "target": "arn:aws:iam::aws:policy/aws-service-role/AWSSupportServiceRolePolicy"
+  },
+  {
+    "type": "HAS_POLICY",
+    "source": "arn:aws:iam::433038877288:role/aws-service-role/trustedadvisor.amazonaws.com/AWSServiceRoleForTrustedAdvisor",
+    "target": "arn:aws:iam::aws:policy/aws-service-role/AWSTrustedAdvisorServiceRolePolicy"
+  },
+  {
+    "type": "HAS_POLICY",
+    "source": "arn:aws:iam::433038877288:role/LabAssumableRole",
+    "target": "arn:aws:iam::433038877288:policy/LabS3WidePolicy"
+  },
+  {
+    "type": "HAS_POLICY",
+    "source": "arn:aws:iam::433038877288:role/LabChainedRole",
+    "target": "arn:aws:iam::433038877288:policy/LabS3WidePolicy"
+  }
+]

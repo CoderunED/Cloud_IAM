@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-02-16T17:42:33Z",
+  "count": 1,
+  "paths": [
+    {
+      "user_arn": "arn:aws:iam::433038877288:user/Dummy123",
+      "user_label": "User:Dummy123",
+      "policy_arn": "arn:aws:iam::433038877288:policy/LabS3WidePolicy",
+      "risk_category": "S3_Wildcard",
+      "hops": 2,
+      "path_arns": [
+        "arn:aws:iam::433038877288:user/Dummy123",
+        "arn:aws:iam::433038877288:role/LabAssumableRole"
+      ],
+      "path_labels": [
+        "User:Dummy123",
+        "Role:LabAssumableRole"
+      ],
+      "risk_score": 55,
+      "severity": "Medium"
+    }
+  ]
+}

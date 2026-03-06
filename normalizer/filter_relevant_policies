@@ -1,0 +1,34 @@
+import json
+import os
+
+POLICIES_PATH = "data/normalized/policies.json"
+EDGES_PATH = "data/normalized/edges.json"
+OUT_PATH = "data/normalized/policies_relevant.json"
+
+def load_json(p):
+    with open(p, "r") as f:
+        return json.load(f)
+
+def main():
+    policies = load_json(POLICIES_PATH)
+    edges = load_json(EDGES_PATH)
+
+    # Collect all policy ARNs referenced by HAS_POLICY edges
+    referenced = set()
+    for e in edges:
+        if e.get("type") == "HAS_POLICY":
+            referenced.add(e.get("target"))
+
+    filtered = [p for p in policies if p.get("id") in referenced]
+
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    with open(OUT_PATH, "w") as f:
+        json.dump(filtered, f, indent=2)
+
+    print("[+] Filter complete")
+    print(f"    Total policies: {len(policies)}")
+    print(f"    Referenced policies: {len(referenced)}")
+    print(f"    Relevant policies saved: {len(filtered)} -> {OUT_PATH}")
+
+if __name__ == "__main__":
+    main()

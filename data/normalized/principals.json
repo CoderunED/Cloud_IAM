@@ -1,0 +1,27 @@
+[
+  {
+    "id": "arn:aws:iam::433038877288:user/Dummy123",
+    "type": "User",
+    "name": "Dummy123"
+  },
+  {
+    "id": "arn:aws:iam::433038877288:role/aws-service-role/support.amazonaws.com/AWSServiceRoleForSupport",
+    "type": "Role",
+    "name": "AWSServiceRoleForSupport"
+  },
+  {
+    "id": "arn:aws:iam::433038877288:role/aws-service-role/trustedadvisor.amazonaws.com/AWSServiceRoleForTrustedAdvisor",
+    "type": "Role",
+    "name": "AWSServiceRoleForTrustedAdvisor"
+  },
+  {
+    "id": "arn:aws:iam::433038877288:role/LabAssumableRole",
+    "type": "Role",
+    "name": "LabAssumableRole"
+  },
+  {
+    "id": "arn:aws:iam::433038877288:role/LabChainedRole",
+    "type": "Role",
+    "name": "LabChainedRole"
+  }
+]
